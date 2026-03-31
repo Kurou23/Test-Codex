@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atur Keuangan</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Pengatur Keuangan Pribadi</h1>
+        <p class="subtitle">Catat pemasukan, pengeluaran, dan pantau saldo kamu.</p>
+      </header>
+
+      <section class="summary-grid">
+        <article class="card">
+          <h2>Saldo</h2>
+          <p id="balance" class="amount">Rp0</p>
+        </article>
+        <article class="card income">
+          <h2>Total Pemasukan</h2>
+          <p id="total-income" class="amount">Rp0</p>
+        </article>
+        <article class="card expense">
+          <h2>Total Pengeluaran</h2>
+          <p id="total-expense" class="amount">Rp0</p>
+        </article>
+      </section>
+
+      <section class="card form-card">
+        <h2>Tambah Transaksi</h2>
+        <form id="transaction-form">
+          <div class="form-row">
+            <label for="description">Deskripsi</label>
+            <input id="description" name="description" type="text" placeholder="Contoh: Gaji, Makan, Transport" required />
+          </div>
+          <div class="form-row">
+            <label for="amount">Nominal (Rp)</label>
+            <input id="amount" name="amount" type="number" min="1" step="1000" placeholder="50000" required />
+          </div>
+          <div class="form-row">
+            <label for="type">Jenis</label>
+            <select id="type" name="type">
+              <option value="income">Pemasukan</option>
+              <option value="expense">Pengeluaran</option>
+            </select>
+          </div>
+          <button type="submit">Simpan Transaksi</button>
+        </form>
+      </section>
+
+      <section class="card history-card">
+        <div class="history-header">
+          <h2>Riwayat Transaksi</h2>
+          <button id="clear-all" class="danger" type="button">Hapus Semua</button>
+        </div>
+        <ul id="transaction-list"></ul>
+      </section>
+    </main>
+
+    <template id="transaction-item-template">
+      <li class="transaction-item">
+        <div>
+          <p class="transaction-desc"></p>
+          <p class="transaction-date"></p>
+        </div>
+        <div class="transaction-right">
+          <p class="transaction-amount"></p>
+          <button class="delete-btn" type="button" aria-label="Hapus transaksi">Hapus</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
